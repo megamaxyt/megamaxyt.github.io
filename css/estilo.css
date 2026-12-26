@@ -341,3 +341,20 @@ dialog.contacto .boton:disabled{opacity:.6;cursor:wait}
   .mini{padding:6px 9px;font-size:10px;letter-spacing:.04em}
   .cap b{font-size:14px}
 }
+
+/* ── franja de LootBar (compacta) ── */
+.loot{display:inline-flex;align-items:center;gap:12px;padding:8px 10px 8px 8px;margin:2px 0 6px;border-radius:999px;text-decoration:none;color:inherit;border-color:rgba(255,210,63,.3);transition:transform .2s,border-color .2s}
+.loot:hover{transform:translateY(-2px);border-color:var(--oro)}
+.loot-i{flex:none;display:grid;place-items:center;width:34px;height:34px;border-radius:50%;background:linear-gradient(135deg,var(--oro),#FF9A3C);color:#0b0a13}
+.loot-i svg{width:20px;height:20px}
+.loot-t{display:flex;align-items:baseline;gap:10px;min-width:0;flex-wrap:wrap}
+.loot-t .etq{color:var(--oro);font-size:11px;margin:0}
+.loot-t b{font-weight:800;font-size:15px;line-height:1.2}
+.loot-s{display:none}
+.loot .boton{flex:none;padding:6px 14px;font-size:12.5px;border-radius:999px;background:transparent;color:var(--oro);box-shadow:inset 0 0 0 1.5px var(--oro)}
+.loot-en-tienda{margin:26px 0 0}
+@media (max-width:640px){
+  .loot{display:flex;border-radius:18px;padding:10px 12px}
+  .loot-t{flex:1;flex-direction:column;gap:1px}
+  .loot-t b{font-size:14px}
+}
