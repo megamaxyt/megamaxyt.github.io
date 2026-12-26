@@ -12,6 +12,7 @@ const PERFIL = {
   logo_reserva: 'https://files.kick.com/images/user/4565522/profile_image/conversion/94da41e5-daef-4f34-beb0-c547fc3f06f4-fullsize.webp',
   kick: 'megamax',
   patreon: 'https://www.patreon.com/megamaxyt',
+  lootbar: 'https://www.lootbar.com/shop/MEGAMAXSHOP',   // mi tienda en LootBar (juegos y recargas)
   contacto: '',                       // correo de contacto público (vacío = no se muestra)
   formulario: 'be7d5f141c1a5ec88843a96ac094da7d',   // código de FormSubmit del correo de contacto (vacío = sin formulario)
   horarios: [['🇪🇸', '22:30'], ['🇲🇽', '15:30'], ['🇨🇴', '16:30'], ['🇦🇷', '18:30']],

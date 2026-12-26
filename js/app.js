@@ -117,6 +117,15 @@
     if (typeof asunto === 'string') dlg.querySelector('[name=titulo]').value = asunto;
     dlg.showModal();
   }
+  // franja de la tienda de LootBar (juegos y recargas)
+  function lootbar() {
+    if (!enlaceOk(PERFIL.lootbar)) return null;
+    const s = el('section', 'ancho'), a = externo(el('a', 'loot cristal'), PERFIL.lootbar), t = el('div', 'loot-t'), b = el('span', 'boton', 'Ir a la tienda ↗');
+    const ic = el('span', 'loot-i'); ic.innerHTML = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 12h4M8 10v4M15 11h.01M18 13h.01M7 6h10a5 5 0 0 1 5 5l-1 6a2.500 2.500 0 0 1-4.500 1L15 16H9l-1.500 2A2.500 2.500 0 0 1 3 17l-1-6a5 5 0 0 1 5-5z" fill="none" stroke="currentColor" stroke-width="1.600" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+    t.append(el('span', 'etq', 'Mi tienda en LootBar'), el('b', '', 'Juegos y recargas al mejor precio'), el('span', 'loot-s', 'Top ups y juegos con descuento comprando desde mi tienda.'));
+    a.append(ic, t, b); s.appendChild(a); return s;
+  }
+
   function pie() {
     const f = el('footer'), w = el('div', 'ancho');
     const a = el('div'); a.append(el('h3', '', PERFIL.nombre), el('div', '', PERFIL.frase));
@@ -124,6 +133,7 @@
     PERFIL.redes.filter(r => enlaceOk(r.url)).forEach(r => b.appendChild(externo(el('a', '', r.nombre + ' · ' + r.usuario), r.url)));
     const c = el('div'); c.appendChild(el('h3', '', 'Web'));
     [['Inicio', 'index.html'], ['Catálogo', 'catalogo.html'], ['En directo', 'directo.html'], ['Tienda', 'tienda.html']].forEach(([t, u]) => { const x = el('a', '', t); x.href = u; c.appendChild(x); });
+    if (enlaceOk(PERFIL.lootbar)) c.appendChild(externo(el('a', '', 'Tienda LootBar ↗'), PERFIL.lootbar));
     if (PERFIL.contacto) { const m = el('a', '', PERFIL.contacto); m.href = 'mailto:' + PERFIL.contacto; c.appendChild(m); }
     if (PERFIL.formulario) { const bc = el('button', 'boton contacto-b', 'Contacto'); bc.type = 'button'; bc.onclick = () => contacto(); c.appendChild(bc); }
     w.append(a, b, c, el('div', 'copi', '© ' + new Date().getFullYear() + ' ' + PERFIL.nombre + ' · Las carátulas y los títulos pertenecen a sus respectivos dueños.'));
@@ -177,6 +187,7 @@
         der.appendChild(a);
       });
       p.append(izq, der); m.appendChild(p);
+      const lb = lootbar(); if (lb) m.appendChild(lb);
 
       if (typeof VIDEOS !== 'undefined' && VIDEOS.lista && VIDEOS.lista.length) {
         const sv = el('section', 'seccion ancho'), tv = el('div', 'tit'), zv = el('div');
@@ -281,6 +292,7 @@
       if (PERFIL.formulario) { const b = el('button', 'boton', 'Avísame cuando abra'); b.type = 'button'; b.onclick = () => contacto('Avísame cuando abra la tienda'); acc.appendChild(b); }
       const v = el('a', 'boton hueco', 'Volver al inicio'); v.href = 'index.html'; acc.appendChild(v);
       c.appendChild(acc);
+      const lbt = lootbar(); if (lbt) { lbt.className = 'loot-en-tienda'; c.appendChild(lbt); }
       const g = el('div', 'escaparate');
       [['Camisetas', 'M5 6l5-3a2 2 0 0 0 4 0l5 3 3 5-4 2v9H6v-9l-4-2z'], ['Sudaderas', 'M8 3c1 2 7 2 8 0l5 3 2 9-3 1-1-4v9H5v-9l-1 4-3-1 2-9zM9.5 4.5 12 9l2.5-4.5'], ['Gorras', 'M3 15a9 9 0 0 1 18 0zM3 15c2 2 6 3 10 3 4 0 8 1 9 3M12 6V4'], ['Y más', 'M12 5v14M5 12h14']].forEach(([txt, d], i) => {
         const t = el('div', 'prod cristal'); t.style.animationDelay = i * 80 + 'ms';
