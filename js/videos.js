@@ -2,8 +2,14 @@
 const VIDEOS = {
   "canal": "MEGAMAX plus",
   "url": "https://www.youtube.com/@megamaxplus",
-  "actualizado": "2026-12-25",
+  "actualizado": "2026-12-26",
   "lista": [
+    {
+      "id": "DMMLyh8S2QY",
+      "titulo": "La MEJOR MISIÓN de todo WUWA (2.7) 🔥| Wuthering Waves #20",
+      "fecha": "2026-12-26",
+      "corto": false
+    },
     {
       "id": "ALtAMssueqU",
       "titulo": "A NADIE le INTERESA WUWA por ESTE MOTIVO 😤",
@@ -14,12 +20,6 @@ const VIDEOS = {
       "id": "MtKvYb3SiDI",
       "titulo": "GALBRENA vs CARONTE es la MEJOR PELEA de WUTHERING WAVES 🔥| Wuthering Waves #19",
       "fecha": "2026-12-19",
-      "corto": false
-    },
-    {
-      "id": "RufI11iqclM",
-      "titulo": "El FINAL de GALBRENA es CINE 😭| Wuthering Waves #18",
-      "fecha": "2026-12-16",
       "corto": false
     }
   ]
