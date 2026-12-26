@@ -20,7 +20,7 @@ BLOQUES = [
  ('arcane', 'T1', 'Temporada 1'), ('arcane', 'T2', 'Temporada 2'),
  ('avatar-netflix', 'T1', 'Temporada 1'),
  ('avatar', 'L1', 'Libro 1 · Agua'), ('avatar', 'L2', 'Libro 2 · Tierra'), ('avatar', 'L3', 'Libro 3 · Fuego'), ('avatar', 'PELI', 'Película'),
- ('avatar', 'K1', 'La leyenda de Korra · Libro 1 · Aire'), ('avatar', 'K2', 'La leyenda de Korra · Libro 2 · Espíritus'), ('avatar', 'K3', 'La leyenda de Korra · Libro 3 · Cambio'), ('avatar', 'K4', 'La leyenda de Korra · Libro 4 · Balance'),
+ ('korra', 'K1', 'Libro 1 · Aire'), ('korra', 'K2', 'Libro 2 · Espíritus'), ('korra', 'K3', 'Libro 3 · Cambio'), ('korra', 'K4', 'Libro 4 · Balance'),
  ('one-piece', 'S', 'Capítulos'),
  ('quintillizas', 'T1', 'Temporada 1'), ('quintillizas', 'T2', 'Temporada 2'), ('quintillizas', 'X', 'OVAs y película'),
  ('re-zero', 'T1', 'Temporada 1'), ('re-zero', 'T2', 'Temporada 2'), ('re-zero', 'T3', 'Temporada 3'), ('re-zero', 'T4', 'Temporada 4'),
@@ -68,7 +68,7 @@ def patreon(t):
     m = re.match(r'AVATAR, LA LEYENDA DE AANG S1 - (.+)$', T)
     if m: return 'avatar-netflix', 'T1', m.group(1)
     m = re.match(r'AVATAR, LA LEYENDA DE KORRA \| LIBRO (\w+)\W*\|\s*(.+)$', T)
-    if m and m.group(1) in KORRA: return 'avatar', KORRA[m.group(1)], m.group(2)
+    if m and m.group(1) in KORRA: return 'korra', KORRA[m.group(1)], m.group(2)
     if T.startswith('AVATAR, LA LEYENDA DE AANG'):
         if 'PELÍCULA' in T: return 'avatar', 'PELI', 'La película (2026)'
         cola = re.split(r'[|\-]', T)[-1].strip()
@@ -119,7 +119,7 @@ def youtube(t):
     m = re.search(r'\((\d)X0*(\d+)\s*[-,]\s*\dX0*(\d+)\)', T)
     if m:
         l, a, b = m.group(1), int(m.group(2)), int(m.group(3))
-        if 'KORRA' in T: return 'avatar', 'K' + l, a, b
+        if 'KORRA' in T: return 'korra', 'K' + l, a, b
         if 'NETFLIX' in T: return 'avatar-netflix', 'T1', a, b
         return 'avatar', 'L' + l, a, b
     m = re.search(r'AVATAR, LA LEYENDA DE AANG \| ([\d, ]+) \|', T)
