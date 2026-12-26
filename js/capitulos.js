@@ -151,7 +151,9 @@ const CAPITULOS = {
     { nombre: "Película", filas: [
       {"t": "La película (2026)", "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-la-157388873"},
     ] },
-    { nombre: "La leyenda de Korra · Libro 1 · Aire", filas: [
+  ],
+  'korra': [
+    { nombre: "Libro 1 · Aire", filas: [
       {"t": "Capítulos 1, 2", "n": [1, 2], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-1-2-157867416", "y": [["xEZdS9_kr8U", ""]]},
       {"t": "Capítulos 3, 4", "n": [3, 4], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-3-4-157867170", "y": [["xEZdS9_kr8U", ""]]},
       {"t": "Capítulo 5", "n": [5, 5], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-5-158211647", "y": [["KPWFcLwIoB4", ""]]},
@@ -159,7 +161,7 @@ const CAPITULOS = {
       {"t": "Capítulos 8, 9", "n": [8, 9], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-8-9-158211737", "y": [["KPWFcLwIoB4", ""]]},
       {"t": "Capítulos 10, 11, 12", "n": [10, 12], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-10-158549731", "y": [["k-cJwyxnopA", ""]]},
     ] },
-    { nombre: "La leyenda de Korra · Libro 2 · Espíritus", filas: [
+    { nombre: "Libro 2 · Espíritus", filas: [
       {"t": "Capítulos 1, 2", "n": [1, 2], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-1-2-158549908", "y": [["WjlkbMkLXM0", ""]]},
       {"t": "Capítulos 3, 4", "n": [3, 4], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-3-4-159104334", "y": [["WjlkbMkLXM0", ""]]},
       {"t": "Capítulos 5, 6, 7", "n": [5, 7], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-5-6-159104391", "y": [["hhBjqQGuI8I", ""]]},
@@ -167,7 +169,7 @@ const CAPITULOS = {
       {"t": "Capítulos 11, 12", "n": [11, 12], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-11-159781600", "y": [["YsW1DHBY3XU", ""]]},
       {"t": "Capítulos 13, 14", "n": [13, 14], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-13-159781614", "y": [["YsW1DHBY3XU", ""]]},
     ] },
-    { nombre: "La leyenda de Korra · Libro 3 · Cambio", filas: [
+    { nombre: "Libro 3 · Cambio", filas: [
       {"t": "Capítulos 1, 2", "n": [1, 2], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-1-2-159781721", "y": [["7guiy_q96I4", ""]]},
       {"t": "Capítulos 3, 4", "n": [3, 4], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-3-4-160500107", "y": [["7guiy_q96I4", ""]]},
       {"t": "Capítulos 5, 6", "n": [5, 6], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-5-6-160500180", "y": [["IDNLOwrCHlM", ""]]},
@@ -175,7 +177,7 @@ const CAPITULOS = {
       {"t": "Capítulos 9, 10", "n": [9, 10], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-9-160500228", "y": [["9cr3hKw1PDc", ""]]},
       {"t": "Capítulos 11, 12, 13", "n": [11, 13], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-11-161129878", "y": [["9cr3hKw1PDc", ""]]},
     ] },
-    { nombre: "La leyenda de Korra · Libro 4 · Balance", filas: [
+    { nombre: "Libro 4 · Balance", filas: [
       {"t": "Capítulos 1, 2", "n": [1, 2], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-1-2-161129933", "y": [["AJxcAcV7eB4", ""]]},
       {"t": "Capítulos 3, 4", "n": [3, 4], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-3-4-161130084", "y": [["AJxcAcV7eB4", ""]]},
       {"t": "Capítulo 5", "n": [5, 5], "p": "https://www.patreon.com/MegaMaxYT/posts/avatar-la-de-5-162574483", "y": [["LFY0ZD6ZDsc", ""]]},
