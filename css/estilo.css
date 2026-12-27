@@ -394,3 +394,16 @@ dialog.visor::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
 .busca-clips input{flex:1;min-width:0;background:none;border:0;outline:0;color:inherit;font:inherit;font-size:15px}
 .busca-clips:focus-within{border-color:var(--clip)}
 .clip[hidden]{display:none}
+
+/* ── «En emisión» junto al título del catálogo ── */
+.cab-pag.con-emision{position:relative}
+.emision{position:absolute;right:0;top:54px;display:flex;align-items:center;gap:12px;padding:8px 16px 8px 8px;border-radius:16px;text-decoration:none;color:inherit;max-width:300px;transition:transform .2s,border-color .2s}
+.emision:hover{transform:translateY(-2px);border-color:#FF4040}
+.emision img{width:44px;height:62px;object-fit:cover;border-radius:9px;flex:none}
+.emision-t{display:flex;flex-direction:column;min-width:0;line-height:1.2}
+.emision-e{display:flex;align-items:center;gap:6px;font-weight:800;font-size:10.5px;letter-spacing:.16em;text-transform:uppercase;color:#FF5A5A}
+.emision-e i{width:7px;height:7px;border-radius:50%;background:#FF4040;box-shadow:0 0 8px #FF4040;animation:late 1.6s ease-in-out infinite}
+@keyframes late{50%{opacity:.35}}
+.emision-t b{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.emision-t small{color:var(--suave);font-size:11.5px}
+@media (max-width:760px){.emision{position:static;margin-top:14px;max-width:none;width:fit-content}}
