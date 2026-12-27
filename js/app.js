@@ -326,6 +326,14 @@
       const m = $('#contenido'), cab = el('section', 'cab-pag ancho');
       cab.append(el('span', 'etq', 'Lo que he visto y puntuado'), el('h1', 'grad', 'Catálogo'), el('p', '', 'Todo lo que ha pasado por el canal, con mi nota y dónde ver la reacción.'));
       if (typeof EJEMPLO !== 'undefined' && EJEMPLO) cab.appendChild(el('div', 'aviso-ej', 'Catálogo de ejemplo: los títulos, notas y reseñas de esta página son de muestra.'));
+      const emi = CATALOGO.find(t => t.id === PERFIL.enEmision);
+      if (emi) {
+        cab.classList.add('con-emision');
+        const a = el('a', 'emision cristal'); a.href = 'ficha.html?t=' + encodeURIComponent(emi.id);
+        if (emi.poster) { const im = new Image(); im.alt = ''; im.src = emi.poster; a.appendChild(im); }
+        const tx = el('span', 'emision-t'), et = el('span', 'emision-e'); et.append(el('i'), 'En emisión');
+        tx.append(et, el('b', '', emi.titulo), el('small', '', 'Lo estoy viendo ahora en directo')); a.appendChild(tx); cab.appendChild(a);
+      }
       m.appendChild(cab);
 
       // carrusel de carátulas
