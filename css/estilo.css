@@ -412,3 +412,8 @@ dialog.visor::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
 .carrusel .pista{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
 .carrusel .pista:active{cursor:grabbing}
 .carrusel{overscroll-behavior-x:contain}
+
+/* «Tokyo - Japan» (portada) y «Diseñado en Tokyo» (tienda) */
+.lugar{display:flex;align-items:center;gap:9px;margin-top:8px;font-weight:800;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
+.lugar i{width:11px;height:11px;border-radius:50%;background:#E8344E;box-shadow:0 0 0 3px #fff,0 0 10px rgba(232,52,78,.6);margin:0 4px 0 3px;flex:none}
+.tienda .lugar{justify-content:center;margin-top:12px}
