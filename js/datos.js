@@ -54,6 +54,20 @@ const CATALOGO = [
   { id: 'korra', resena: "Me costó entrar porque no es Aang, pero Korra acaba ganándote. Los libros 3 y 4 son de lo mejor de la saga.", poster: 'img/posters/korra.jpg', nota: 4.3, patreon: 'https://www.patreon.com/collection/2059207', titulo: 'Avatar: La leyenda de Korra', tipo: 'serie', anio: 2012, capitulos: 24, saga: 'avatar' },
   { id: 'avatar', resena: "De lo mejor que se ha hecho en animación. Crece contigo y no le sobra ni un capítulo.", poster: 'img/posters/avatar.jpg', nota: 5, patreon: 'https://www.patreon.com/collection/2059207',            titulo: 'Avatar: La leyenda de Aang',      tipo: 'serie',    anio: 2005, capitulos: 25, saga: 'avatar' },
   { id: 'one-piece', resena: "Una aventura gigante que te hace reír y llorar. Larga, sí, pero cada arco importante merece la pena.", poster: 'img/posters/one-piece.jpg', nota: 4.7, patreon: 'https://www.patreon.com/collection/2043563',         titulo: 'One Piece',                       tipo: 'anime',    anio: 1999, capitulos: 3 },
+  // ── títulos de los que solo hay clips en TikTok (sin reacción completa) ──
+  { id: 'naruto', soloClips: true, poster: 'img/posters/naruto.jpg', titulo: 'Naruto y Naruto Shippuden', tipo: 'anime', anio: 2002 },
+  { id: 'boruto', soloClips: true, poster: 'img/posters/boruto.jpg', titulo: 'Boruto: Naruto Next Generations', tipo: 'anime', anio: 2017, saga: 'naruto' },
+  { id: 'inazuma-eleven', soloClips: true, poster: 'img/posters/inazuma-eleven.jpg', titulo: 'Inazuma Eleven', tipo: 'anime', anio: 2008 },
+  { id: 'haikyuu', soloClips: true, poster: 'img/posters/haikyuu.jpg', titulo: 'Haikyuu!!', tipo: 'anime', anio: 2014 },
+  { id: 'kuroko', soloClips: true, poster: 'img/posters/kuroko.jpg', titulo: 'Kuroko no Basket', tipo: 'anime', anio: 2012 },
+  { id: 'kimetsu', soloClips: true, poster: 'img/posters/kimetsu.jpg', titulo: 'Kimetsu no Yaiba', tipo: 'anime', anio: 2019 },
+  { id: 'dragon-ball', soloClips: true, poster: 'img/posters/dragon-ball.jpg', titulo: 'Dragon Ball', tipo: 'anime', anio: 1989 },
+  { id: 'bleach', soloClips: true, poster: 'img/posters/bleach.jpg', titulo: 'Bleach', tipo: 'anime', anio: 2004 },
+  { id: 'shingeki', soloClips: true, poster: 'img/posters/shingeki.jpg', titulo: 'Shingeki no Kyojin', tipo: 'anime', anio: 2013, saga: 'shingeki' },
+  { id: 'blue-lock', soloClips: true, poster: 'img/posters/blue-lock.jpg', titulo: 'Blue Lock', tipo: 'anime', anio: 2022 },
+  { id: 'boku-no-hero', soloClips: true, poster: 'img/posters/boku-no-hero.jpg', titulo: 'Boku no Hero Academia', tipo: 'anime', anio: 2016 },
+  { id: 'code-lyoko', soloClips: true, poster: 'img/posters/code-lyoko.jpg', titulo: 'Código Lyoko', tipo: 'serie', anio: 2003 },
+  { id: 'chainsaw-man', soloClips: true, poster: 'img/posters/chainsaw-man.jpg', titulo: 'Chainsaw Man', tipo: 'anime', anio: 2022 },
   { id: 'pancreas', nota: 4.1, resena: "Sabes desde el principio cómo va a acabar y aun así te deja tocado. Bonita, sencilla y muy triste.", poster: 'img/posters/pancreas.jpg', patreon: 'https://www.patreon.com/MegaMaxYT/posts/quiero-comerme-152575815', titulo: 'Quiero comerme tu páncreas', tipo: 'pelicula', anio: 2018, capitulos: 1 },
   { id: 'como-entrenar-a-tu-dragon', resena: "La primera es una maravilla y Desdentao se te queda para siempre. Las otras dos bajan un poco, pero la trilogía cierra muy bien.", poster: 'img/posters/como-entrenar-a-tu-dragon.jpg', nota: 4.4, partes: [{ nombre: 'Película 1', nota: 4.8 }, { nombre: 'Película 2', nota: 4.3 }, { nombre: 'Película 3', nota: 4 }], titulo: 'Cómo entrenar a tu dragón', tipo: 'pelicula', anio: 2010, capitulos: 3 },
   { id: 'quintillizas', resena: "Comedia romántica ligera para desconectar. Entretiene, sin más.", poster: 'img/posters/quintillizas.png', nota: 3.3, patreon: 'https://www.patreon.com/collection/1982363',      titulo: 'Las Quintillizas',                tipo: 'anime',    anio: 2019, capitulos: 9 },
@@ -65,4 +79,4 @@ const CATALOGO = [
   { id: 'hunter-x-hunter', resena: "El shonen más inteligente que he visto. Cada arco es distinto, y el de las Hormigas Quimera es el mejor arco de anime que he visto nunca.", poster: 'img/posters/hunter-x-hunter.png', nota: 5, patreon: 'https://www.patreon.com/collection/1586579',   titulo: 'Hunter x Hunter',                 tipo: 'anime',    anio: 2011, capitulos: 105 },
   { id: 'vinland-saga', resena: "Empieza como una historia de venganza y acaba siendo algo mucho más grande. Imprescindible.", poster: 'img/posters/vinland-saga.jpg', nota: 5, patreon: 'https://www.patreon.com/collection/1468104',      titulo: 'Vinland Saga',                    tipo: 'anime',    anio: 2019, capitulos: 48 },
   { id: 'shingeki-peliculas', resena: "Un final a la altura de la serie. Épico, duro y de los que se te quedan dentro.", poster: 'img/posters/shingeki-peliculas.jpg', nota: 4.7, patreon: 'https://www.patreon.com/collection/1459341', titulo: 'Shingeki no Kyojin: películas',  tipo: 'pelicula', anio: 2023, capitulos: 2 }
-].map((t, i) => Object.assign({ nota: null, favorito: t.nota === 5, orden: i + 1, resena: '', poster: '', patreon: COLECCIONES, youtube: '' }, t));
+].map((t, i) => Object.assign({ nota: null, favorito: t.nota === 5, orden: i + 1, resena: '', poster: '', patreon: t.soloClips ? '' : COLECCIONES, youtube: '' }, t));

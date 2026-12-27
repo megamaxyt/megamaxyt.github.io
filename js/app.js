@@ -15,6 +15,10 @@
   const TIPO = { anime: ['Anime', '#FF5CAA'], serie: ['Serie', '#4CC9FF'], pelicula: ['Película', '#B07CFF'] };
   const nota = n => n == null ? '—' : (Math.round(n * 10) / 10).toFixed(1);
   const caps = t => { const u = t.tipo === 'pelicula' ? ['película', 'películas'] : ['capítulo', 'capítulos']; return t.capitulos ? t.capitulos + ' ' + u[t.capitulos === 1 ? 0 : 1] : ''; };
+  const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+  const nClips = t => (typeof CLIPS_N !== 'undefined' && CLIPS_N[t.id]) || 0;
+  // «23 capítulos y 34 clips», «143 clips» o «30 capítulos»
+  const resumen = t => { const n = nClips(t), c = caps(t), k = n ? n + (n === 1 ? ' clip' : ' clips') : ''; return c && k ? c + ' y ' + k : c || k; };
   const enlaceOk = u => /^https:\/\//.test(u || '');
   const externo = (a, url) => { a.href = url; a.target = '_blank'; a.rel = 'noopener'; return a; };
   const tono = t => { let h = 0; for (const c of t) h = (h * 31 + c.charCodeAt(0)) >>> 0; return h % 360; };
@@ -126,6 +130,20 @@
     a.append(ic, t, b); s.appendChild(a); return s;
   }
 
+  // reproductor de un clip de TikTok en una ventana, con enlace para abrirlo allí
+  function verClip(c, t) {
+    let d = $('dialog.visor'); if (d) d.remove();
+    d = el('dialog', 'visor'); const caja = el('div', 'visor-c');
+    const fr = el('iframe'); fr.src = 'https://www.tiktok.com/player/v1/' + c.i + '?autoplay=1&rel=0&description=0&music_info=0'; fr.allow = 'autoplay; fullscreen; encrypted-media'; fr.title = c.t;
+    const pie2 = el('div', 'visor-p'); pie2.append(el('b', '', c.t), el('small', '', t.titulo));
+    const ab = externo(el('a', 'mini tk', 'Abrir en TikTok'), 'https://www.tiktok.com/@megamax/video/' + c.i);
+    const x = el('button', 'visor-x', '×'); x.type = 'button'; x.setAttribute('aria-label', 'Cerrar'); x.onclick = () => d.close();
+    pie2.appendChild(ab); caja.append(x, fr, pie2); d.appendChild(caja);
+    d.addEventListener('click', e => { if (e.target === d) d.close(); });
+    d.addEventListener('close', () => d.remove());
+    document.body.appendChild(d); d.showModal();
+  }
+
   function pie() {
     const f = el('footer'), w = el('div', 'ancho');
     const a = el('div'); a.append(el('h3', '', PERFIL.nombre), el('div', '', PERFIL.frase));
@@ -145,7 +163,7 @@
     a.style.setProperty('--k', color); a.style.animationDelay = Math.min(i || 0, 12) * 40 + 'ms';
     a.setAttribute('aria-label', t.titulo + ', ' + nombre + ' de ' + t.anio + (t.nota == null ? '' : ', nota ' + nota(t.nota) + ' de 5'));
     a.appendChild(caratula(t));
-    const p = el('div', 'pie-t'); p.append(el('b', '', t.titulo), el('span', '', t.anio + (caps(t) ? ' · ' + caps(t) : ''))); a.appendChild(p);
+    const p = el('div', 'pie-t'); p.append(el('b', '', t.titulo), el('span', '', t.anio + (resumen(t) ? ' · ' + resumen(t) : ''))); a.appendChild(p);
     return a;
   }
   function caratula(t) {
@@ -154,6 +172,7 @@
     c.append(el('span', 'letra', t.titulo.charAt(0)), el('span', 'nom', t.titulo));
     if (t.poster) { const img = new Image(); img.alt = ''; img.loading = 'lazy'; img.onerror = () => img.remove(); img.src = t.poster; c.appendChild(img); }
     c.appendChild(el('span', 'tipo', nombre));
+    if (t.soloClips) c.appendChild(el('span', 'solo-clips', 'Clips'));
     if (t.nota != null) { const n = el('span', 'nota'); n.innerHTML = svg(I.estrella); n.append(nota(t.nota)); c.appendChild(n); }
     if (t.favorito) { const f = el('span', 'fav'); f.innerHTML = svg(I.corazon); f.title = 'Favorito'; c.appendChild(f); }
     return c;
@@ -356,14 +375,13 @@
         return g;
       };
       const cuenta = el('span', 'cuenta'); cuenta.setAttribute('aria-live', 'polite');
-      f.append(bus, grupo([['todo', 'Todo'], ['anime', 'Anime'], ['serie', 'Series'], ['pelicula', 'Películas'], ['fav', 'Favoritos']], 'tipo'),
+      f.append(bus, grupo([['todo', 'Todo'], ['anime', 'Anime'], ['serie', 'Series'], ['pelicula', 'Películas'], ['clips', 'Clips'], ['fav', 'Favoritos']], 'tipo'),
         grupo([['visto', 'Lo último'], ['nota', 'Mejor nota'], ['az', 'A · Z']], 'orden'), botonAzar('chip azar'), cuenta);
       m.appendChild(f);
       const rej = el('section', 'rejilla ancho'); m.appendChild(rej);
-      const sinTildes = s => s.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
       function pintar() {
         const q = sinTildes(estado.q.trim());
-        let l = CATALOGO.filter(t => (estado.tipo === 'todo' || (estado.tipo === 'fav' ? t.favorito : t.tipo === estado.tipo)) && (!q || sinTildes(t.titulo).includes(q)));
+        let l = CATALOGO.filter(t => (estado.tipo === 'todo' || (estado.tipo === 'fav' ? t.favorito : estado.tipo === 'clips' ? nClips(t) > 0 : t.tipo === estado.tipo)) && (!q || sinTildes(t.titulo).includes(q)));
         if (estado.orden === 'nota') l.sort((a, b) => (b.nota ?? -1) - (a.nota ?? -1) || a.titulo.localeCompare(b.titulo));
         else if (estado.orden === 'az') l.sort((a, b) => a.titulo.localeCompare(b.titulo));
         else l.sort((a, b) => (a.orden || 999) - (b.orden || 999));
@@ -401,6 +419,11 @@
       if (enlaceOk(t.patreon)) { const b = externo(el('a', 'boton'), t.patreon); b.style.setProperty('--c', '#FF7A59'); b.innerHTML = svg(I.play); b.append(caps(t) ? 'Ver en Patreon · ' + caps(t) : 'Ver en Patreon'); acc.appendChild(b); }
       if (enlaceOk(t.youtube)) { const b = externo(el('a', 'boton'), t.youtube); b.style.setProperty('--c', '#FF4040'); b.innerHTML = svg(I.play); b.append('Ver en YouTube'); acc.appendChild(b); }
       if (acc.children.length) { ver.appendChild(acc); panel.appendChild(ver); }
+      if (nClips(t)) {
+        const vc = el('div', 'ver'); vc.appendChild(el('span', 'etq', t.soloClips ? 'De este no hay reacción completa, solo los mejores momentos' : 'Y los mejores momentos, en clips'));
+        const ac = el('div', 'acciones'), bc = el('a', 'boton'); bc.href = '#clips'; bc.style.setProperty('--c', '#2EE6D6'); bc.innerHTML = svg(MARCAS.tiktok); bc.append('Ver los ' + nClips(t) + ' clips');
+        ac.appendChild(bc); vc.appendChild(ac); panel.appendChild(vc);
+      }
 
       if (Array.isArray(t.partes) && t.partes.length) {
         const ps = el('div', 'partes'); ps.appendChild(el('span', 'etq', t.tipo === 'anime' ? 'Arcos y temporadas' : t.tipo === 'pelicula' ? 'Películas' : 'Temporadas'));
@@ -447,6 +470,47 @@
           su.append(el('span', 'nb', b.nombre), el('span', 'nc', n + (n === 1 ? ' vídeo' : ' vídeos')));
           d.append(su, lista); sc.appendChild(d);
         });
+        m.appendChild(sc);
+      }
+
+      // clips de TikTok: tarjetas en otro color, de 24 en 24, que se abren en un reproductor
+      const clips = (typeof CLIPS !== 'undefined' && CLIPS[t.id]) || [];
+      if (clips.length) {
+        const sc = el('section', 'seccion ancho clips'); sc.id = 'clips';
+        const tit = el('div', 'tit'), z = el('div');
+        z.append(el('span', 'etq', 'TikTok · @' + (PERFIL.redes.find(r => /tiktok/i.test(r.nombre)) || { usuario: '@megamax' }).usuario.replace('@', '')), el('h2', '', 'Mejores momentos')); tit.appendChild(z);
+        const bus = el('label', 'busca-clips'); bus.innerHTML = svg(I.lupa || I.play); const inp = el('input'); inp.type = 'search'; inp.placeholder = 'Buscar un clip…'; inp.setAttribute('aria-label', 'Buscar un clip'); bus.appendChild(inp);
+        tit.appendChild(bus); sc.appendChild(tit);
+        const grupos = []; clips.forEach(c => { let g = grupos.find(x => x.n === c.b); if (!g) grupos.push(g = { n: c.b, cs: [] }); g.cs.push(c); });
+        const aviso = el('p', 'aviso-caps', clips.length + (clips.length === 1 ? ' clip' : ' clips') + ' de mi TikTok' + (grupos.length > 1 ? ', separados por ' + (grupos.every(g => /^Clips de \d{4}$/.test(g.n)) ? 'años' : 'temporadas y arcos') : '') + '. Pulsa uno para verlo sin salir de la web.');
+        sc.appendChild(aviso);
+        const fechaTxt = f => { const [a, m2, d] = f.split('-'); return +d + ' ' + ['ene', 'feb', 'mar', 'abr', 'may', 'jun', 'jul', 'ago', 'sep', 'oct', 'nov', 'dic'][m2 - 1] + ' ' + a; };
+        const tarj = c => {
+          const b = el('button', 'clip cristal'); b.type = 'button';
+          const ic = el('span', 'clip-i'); ic.innerHTML = svg(I.play);
+          const tx = el('span', 'clip-t'); tx.append(el('b', '', c.t), el('small', '', fechaTxt(c.f)));
+          b.append(ic, tx); b.onclick = () => verClip(c, t); return b;
+        };
+        const cajas = grupos.map((g, i) => {
+          const d = el('details', 'bloque cristal bloque-clips'), su = el('summary'), rej = el('div', 'rej-clips'), nc = el('span', 'nc');
+          su.append(el('span', 'nb', g.n), nc); d.append(su, rej);
+          let hecho = false; const llena = () => { if (!hecho) { hecho = true; g.cs.forEach(c => rej.appendChild(tarj(c))); } };
+          d.addEventListener('toggle', () => { if (d.open) llena(); });
+          if (i === 0 && grupos.length < 2 || i === 0) { d.open = true; llena(); }
+          sc.appendChild(d); return { g, d, rej, nc, llena };
+        });
+        const vacio = el('p', 'aviso-caps', 'Ningún clip con ese texto.'); vacio.hidden = true; sc.appendChild(vacio);
+        const filtra = () => {
+          const q = sinTildes(inp.value.trim()); let total = 0;
+          cajas.forEach(({ g, d, rej, nc, llena }, i) => {
+            let n = g.cs.length;
+            if (q) { llena(); n = 0; [...rej.children].forEach((b, k) => { const ok = sinTildes(g.cs[k].t).includes(q); b.hidden = !ok; if (ok) n++; }); d.open = n > 0; }
+            else { [...rej.children].forEach(b => { b.hidden = false; }); d.open = i === 0; }
+            d.hidden = !n; nc.textContent = n + (n === 1 ? ' clip' : ' clips'); total += n;
+          });
+          vacio.hidden = total > 0;
+        };
+        inp.addEventListener('input', filtra); filtra();
         m.appendChild(sc);
       }
 
