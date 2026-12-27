@@ -267,7 +267,7 @@
         const c = el('div', 'cifra cristal'); c.append(el('b', 'grad', String(n)), el('span', '', t)); cif.appendChild(c);
       });
       if (PERFIL.goatcounter) {   // visitas: total público de GoatCounter más las de antes de instalarlo
-        const c = el('div', 'cifra cristal'), b = el('b', 'grad', '…'); c.append(b, el('span', '', 'Visitas')); cif.appendChild(c);
+        const c = el('div', 'cifra cristal'), b = el('b', 'grad', '…'); c.append(b, el('span', '', 'Visitas en la web')); cif.appendChild(c);
         fetch('https://' + PERFIL.goatcounter + '.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
           const v = d ? Number(String(d.count).replace(/\D/g, '')) : NaN;
           if (isNaN(v)) c.remove(); else b.textContent = miles(v + (PERFIL.visitasBase || 0));
