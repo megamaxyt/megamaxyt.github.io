@@ -76,13 +76,24 @@
     estadoKick(v);
   }
   // intenta saber si el canal está en directo; si Kick no deja consultarlo, se queda neutro
+  const miles = n => String(n).replace(/\B(?=(\d{3})+$)/g, '.');
   function estadoKick(v) {
-    fetch('https://kick.com/api/v2/channels/' + PERFIL.kick).then(r => r.ok ? r.json() : null).then(d => {
+    let aviso = null;
+    const mira = () => fetch('https://kick.com/api/v2/channels/' + PERFIL.kick).then(r => r.ok ? r.json() : null).then(d => {
       if (!d) return;
-      const on = !!d.livestream;
+      const ls = d.livestream, on = !!ls;
       v.classList.toggle('on', on);
       v.querySelector('span').textContent = on ? 'EN DIRECTO' : 'OFFLINE';
+      if (aviso) { aviso.remove(); aviso = null; }
+      if (!on || pagina === 'directo') return;
+      aviso = el('a', 'aviso-directo'); aviso.href = 'directo.html';
+      const w = el('span', 'ancho'), et = el('b'); et.append(el('i'), 'En directo ahora');
+      const cat = ls.categories && ls.categories[0] && ls.categories[0].name, n = Number(ls.viewer_count ?? ls.viewers);
+      w.append(et, el('span', 'aviso-t', ls.session_title || 'Estoy en directo en Kick'),
+        el('span', 'aviso-d', [cat, n >= 0 ? miles(n) + ' viendo' : ''].filter(Boolean).join(' · ')), el('span', 'aviso-b', 'Verlo ›'));
+      aviso.appendChild(w); document.querySelector('header.nav').after(aviso);
     }).catch(() => {});
+    mira(); setInterval(() => { if (!document.hidden) mira(); }, 90000);
   }
   // formulario de contacto: envía el mensaje al correo de PERFIL.formulario mediante FormSubmit
   let dlg = null;
@@ -230,7 +241,7 @@
 
       // imprescindibles: los títulos con la nota más alta
       const conNota = CATALOGO.filter(t => t.nota != null), tope = Math.max(...conNota.map(t => t.nota));
-      const impr = conNota.filter(t => t.nota === tope);
+      const maximos = conNota.filter(t => t.nota === tope), impr = maximos.filter(t => !t.sinImpr);   // sinImpr: nota máxima pero fuera de «Mis imprescindibles»
       if (impr.length) {
         const si = el('section', 'seccion ancho'), ti = el('div', 'tit'), zi = el('div');
         zi.append(el('span', 'etq', 'Nota ' + nota(tope) + ' de 5'), el('h2', '', 'Mis imprescindibles'));
@@ -251,7 +262,8 @@
       const cuenta = tipo => CATALOGO.filter(t => t.tipo === tipo).length;
       const media = conNota.reduce((a, t) => a + t.nota, 0) / (conNota.length || 1);
       const capsTotal = CATALOGO.reduce((a, t) => a + (t.capitulos || 0), 0);
-      [[CATALOGO.length, 'Títulos vistos'], [media.toFixed(1).replace('.', ','), 'Nota media'], [capsTotal, 'Capítulos reaccionados'], [impr.length, 'Con la nota máxima']].forEach(([n, t]) => {
+      const clipsTotal = CATALOGO.reduce((a, t) => a + nClips(t), 0);
+      [[CATALOGO.length, 'Títulos vistos'], [media.toFixed(1).replace('.', ','), 'Nota media'], [capsTotal, 'Capítulos reaccionados'], [miles(clipsTotal), 'Clips de reacciones'], [maximos.length, 'Con la nota máxima']].forEach(([n, t]) => {
         const c = el('div', 'cifra cristal'); c.append(el('b', 'grad', String(n)), el('span', '', t)); cif.appendChild(c);
       });
       const graf = el('div', 'graficos');
@@ -522,7 +534,7 @@
           const b = el('button', 'clip cristal'); b.type = 'button';
           const ic = el('span', 'clip-i'); ic.innerHTML = svg(I.play);
           const tx = el('span', 'clip-t'); tx.append(el('b', '', c.t), el('small', '', fechaTxt(c.f)));
-          b.append(ic, tx); b.onclick = () => verClip(c, t); return b;
+          b.append(ic, tx); b.onclick = () => verClip(c, t); if (c.i === new URLSearchParams(location.search).get('clip')) setTimeout(() => verClip(c, t), 300); return b;
         };
         const cajas = grupos.map((g, i) => {
           const d = el('details', 'bloque cristal bloque-clips'), su = el('summary'), rej = el('div', 'rej-clips'), nc = el('span', 'nc');
