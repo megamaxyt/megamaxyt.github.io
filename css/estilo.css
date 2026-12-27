@@ -417,3 +417,15 @@ dialog.visor::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
 .lugar{display:flex;align-items:center;gap:9px;margin-top:8px;font-weight:800;font-size:13px;letter-spacing:.3em;text-transform:uppercase;color:var(--suave)}
 .lugar i{width:11px;height:11px;border-radius:50%;background:#E8344E;box-shadow:0 0 0 3px #fff,0 0 10px rgba(232,52,78,.6);margin:0 4px 0 3px;flex:none}
 .tienda .lugar{justify-content:center;margin-top:12px}
+
+/* aviso de «en directo ahora» bajo la cabecera */
+.aviso-directo{display:block;position:relative;z-index:5;background:linear-gradient(90deg,rgba(255,45,61,.22),rgba(255,92,170,.16));border-bottom:1px solid rgba(255,45,61,.55);color:#fff;text-decoration:none;backdrop-filter:blur(10px);-webkit-backdrop-filter:blur(10px)}
+.aviso-directo .ancho{display:flex;align-items:center;gap:14px;padding-top:9px;padding-bottom:9px;font-size:14px}
+.aviso-directo b{display:flex;align-items:center;gap:8px;flex:none;font-weight:900;font-size:11.5px;letter-spacing:.16em;text-transform:uppercase;color:#FF6B76}
+.aviso-directo b i{width:9px;height:9px;border-radius:50%;background:#FF2D3D;box-shadow:0 0 10px #FF2D3D;animation:late 1.4s ease-in-out infinite}
+.aviso-t{font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.aviso-d{color:var(--suave);font-size:12.5px;flex:none}
+.aviso-b{margin-left:auto;flex:none;font-weight:800;padding:4px 12px;border-radius:999px;background:#53FC18;color:#0b0a13;font-size:12.5px}
+@media (max-width:700px){.aviso-d{display:none}.aviso-directo .ancho{gap:10px}}
+
+.cifras{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
