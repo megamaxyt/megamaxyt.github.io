@@ -74,7 +74,8 @@ def limpia(t):
     t = re.sub(r'#(d[uú]o|duet)\s+(con|with)\s+@\S+', '', t, flags=re.I)
     t = re.sub(r'#\w+', '', t); t = re.sub(r'\s+', ' ', t).strip(' .·-|')
     return t or 'Clip'
-QUITAR = {('dragon-ball', '2021'), ('haikyuu', '2022'), ('bleach', '2021')}
+QUITAR_IDS = {'7051633700458581253'}   # clips sueltos que Max pidió quitar (Shingeki: Reiner VS Eren, 2022)
+QUITAR = {('dragon-ball', '2021'), ('haikyuu', '2022'), ('bleach', '2021'), ('fma-brotherhood', '2021'), ('fma-brotherhood', '2022'), ('fma-brotherhood', '2023')}
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 SAGAS = [{'avatar', 'avatar-netflix', 'korra'}]
 # títulos sin posts de Patreon cuyas etapas se saben por los avisos («EMPEZAMOS GO», «EMPEZAMOS CHRONO STONES»…): (desde, nombre)
@@ -141,7 +142,7 @@ if __name__ == '__main__':
     for k, (i, t) in enumerate(filas):
         f = cl[k][0] if isinstance(cl[k], tuple) else cl[k]
         if f: f, blo[i] = bloque(f, fecha(i), T)
-        if f and (f, fecha(i)[:4]) in QUITAR: f = None   # años que Max pidió quitar de un título
+        if f and (f, fecha(i)[:4]) in QUITAR or str(i) in QUITAR_IDS: f = None   # años que Max pidió quitar de un título
         if f and blo[i] == 'Antes de verla en directo': f = None   # Max: fuera los vídeos anteriores a ver la serie en directo
         (por[f] if f else resto).append((i, t))
     print('asignados por fecha:', deducidos)
