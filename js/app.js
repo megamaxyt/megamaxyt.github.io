@@ -365,6 +365,29 @@
         const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
         function arranca() { clearInterval(reloj); if (!quieto) reloj = setInterval(() => ir(act + 1), 3800); }
         car.onmouseenter = car.onfocusin = () => clearInterval(reloj); car.onmouseleave = car.onfocusout = arranca;
+        // deslizar con el dedo (o arrastrando con el ratón)
+        let x0 = null, y0 = 0, hecho = 0, arrastre = false;
+        pista.addEventListener('pointerdown', e => { if (e.pointerType === 'mouse' && e.button) return; x0 = e.clientX; y0 = e.clientY; hecho = 0; arrastre = false; clearInterval(reloj); });
+        addEventListener('pointermove', e => {
+          if (x0 === null) return;
+          const dx = e.clientX - x0;
+          if (!arrastre && Math.abs(dx) > 12 && Math.abs(dx) > Math.abs(e.clientY - y0)) arrastre = true;
+          if (!arrastre) return;
+          const pasos = Math.trunc(dx / 70);
+          if (pasos !== hecho) { ir(act - (pasos - hecho)); hecho = pasos; }
+        });
+        const suelta = () => { if (x0 === null) return; x0 = null; arranca(); setTimeout(() => { arrastre = false; }, 0); };
+        addEventListener('pointerup', suelta); addEventListener('pointercancel', suelta);
+        pista.addEventListener('click', e => { if (arrastre) { e.stopPropagation(); e.preventDefault(); } }, true);
+        pista.addEventListener('dragstart', e => e.preventDefault());
+        // deslizar con dos dedos en el trackpad
+        let acum = 0, calma = null;
+        car.addEventListener('wheel', e => {
+          if (Math.abs(e.deltaX) <= Math.abs(e.deltaY)) return;
+          e.preventDefault(); clearInterval(reloj); acum += e.deltaX;
+          while (Math.abs(acum) >= 90) { const s = Math.sign(acum); ir(act + s); acum -= s * 90; }
+          clearTimeout(calma); calma = setTimeout(() => { acum = 0; if (!car.matches(':hover')) arranca(); }, 250);
+        }, { passive: false });
         car.append(fl('‹', -1, 'Anterior'), pista, fl('›', 1, 'Siguiente'), info);
         m.appendChild(car); ir(0); arranca();
       }
