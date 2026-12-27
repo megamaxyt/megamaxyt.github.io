@@ -407,3 +407,8 @@ dialog.visor::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
 .emision-t b{font-weight:800;font-size:14.5px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .emision-t small{color:var(--suave);font-size:11.5px}
 @media (max-width:760px){.emision{position:static;margin-top:14px;max-width:none;width:fit-content}}
+
+/* carrusel: deslizar con dedo o trackpad */
+.carrusel .pista{touch-action:pan-y;-webkit-user-select:none;user-select:none;cursor:grab}
+.carrusel .pista:active{cursor:grabbing}
+.carrusel{overscroll-behavior-x:contain}
