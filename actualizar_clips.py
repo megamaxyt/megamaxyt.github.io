@@ -74,7 +74,7 @@ def limpia(t):
     t = re.sub(r'#(d[uú]o|duet)\s+(con|with)\s+@\S+', '', t, flags=re.I)
     t = re.sub(r'#\w+', '', t); t = re.sub(r'\s+', ' ', t).strip(' .·-|')
     return t or 'Clip'
-QUITAR = {('dragon-ball', '2021')}
+QUITAR = {('dragon-ball', '2021'), ('haikyuu', '2022'), ('bleach', '2021')}
 MESES = ['Enero', 'Febrero', 'Marzo', 'Abril', 'Mayo', 'Junio', 'Julio', 'Agosto', 'Septiembre', 'Octubre', 'Noviembre', 'Diciembre']
 SAGAS = [{'avatar', 'avatar-netflix', 'korra'}]
 # títulos sin posts de Patreon cuyas etapas se saben por los avisos («EMPEZAMOS GO», «EMPEZAMOS CHRONO STONES»…): (desde, nombre)
@@ -86,7 +86,7 @@ ETAPAS = {
  'one-piece': [('2021-01-01', 'Antes de verla en directo'), ('2022-01-01', 'East Blue y Arabasta'), ('2022-02-04', 'Skypiea'), ('2022-02-14', 'Water 7 y Enies Lobby'), ('2022-03-05', 'Thriller Bark'),
    ('2022-03-17', 'Sabaody, Amazon Lily e Impel Down'), ('2022-03-29', 'Marineford'), ('2022-04-07', 'Isla Gyojin y Punk Hazard'), ('2022-05-16', 'Dressrosa'), ('2022-06-13', 'Zou'),
    ('2022-06-23', 'Whole Cake'), ('2022-07-25', 'Wano'), ('2024-01-01', 'Egghead'), ('2026-03-01', 'Wano · capítulos 1015 a 1023')],
- 'haikyuu': [('2022-01-01', 'Clips de 2022'), ('2025-01-10', 'Temporadas 1 y 2'), ('2025-01-24', 'Temporada 3'), ('2025-01-28', 'Temporada 4'), ('2025-02-06', 'Película · La batalla del basurero')],
+ 'haikyuu': [('2022-01-01', 'Clips de 2022'), ('2025-01-01', 'Temporadas 1 y 2'), ('2025-01-24', 'Temporada 3'), ('2025-01-28', 'Temporada 4'), ('2025-02-06', 'Película · La batalla del basurero')],
  'kuroko': [('2025-02-10', 'Temporada 1'), ('2025-02-21', 'Temporadas 2 y 3'), ('2025-03-14', 'Película · Last Game')],
  'code-lyoko': [('2024-11-29', 'Temporada 1'), ('2024-12-11', 'Temporada 2'), ('2024-12-21', 'Temporada 3'), ('2024-12-26', 'Temporada 4')],
  'shingeki': [('2022-01-01', 'Clips de 2022'), ('2025-03-17', 'La serie'), ('2025-04-22', 'Películas finales')],
