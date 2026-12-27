@@ -429,3 +429,7 @@ dialog.visor::backdrop{background:rgba(5,5,10,.82);backdrop-filter:blur(6px)}
 @media (max-width:700px){.aviso-d{display:none}.aviso-directo .ancho{gap:10px}}
 
 .cifras{grid-template-columns:repeat(auto-fit,minmax(150px,1fr))}
+
+/* seis cifras: 3 x 2 (2 x 3 en móvil) */
+.cifras{grid-template-columns:repeat(3,1fr)}
+@media (max-width:700px){.cifras{grid-template-columns:repeat(2,1fr)}}
