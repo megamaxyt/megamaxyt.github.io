@@ -9,7 +9,8 @@ import json, os, re, sys
 
 AQUI = os.path.dirname(os.path.abspath(__file__))
 P = json.load(open(os.path.join(AQUI, '..', 'patreon_posts.json'), encoding='utf-8'))
-Y = json.load(open(os.path.join(AQUI, '..', 'youtube_megamaxlive.json'), encoding='utf-8'))
+_y = os.path.join(AQUI, 'youtube_megamaxlive.json')   # copia dentro de la web (la mantiene actualizar_youtube.py)
+Y = json.load(open(_y if os.path.exists(_y) else os.path.join(AQUI, '..', 'youtube_megamaxlive.json'), encoding='utf-8'))
 
 # orden y nombre de los bloques de cada título
 BLOQUES = [
@@ -195,6 +196,11 @@ for s, b, nombre in BLOQUES:
     L.append('    ] },')
 L += ['  ],', '};']
 open(os.path.join(AQUI, 'js', 'capitulos.js'), 'w', encoding='utf-8').write('\n'.join(L) + '\n')
+# recuento de filas por ficha, para el catálogo y las estadísticas (se carga en todas las páginas)
+_n = {}
+for (_s, _b), _fs in filas.items():
+    if any(_s == x[0] and _b == x[1] for x in BLOQUES): _n[_s] = _n.get(_s, 0) + len(_fs)
+open(os.path.join(AQUI, 'js', 'capitulos_n.js'), 'w', encoding='utf-8').write('// GENERADO por actualizar_capitulos.py — no editar a mano.\nconst CAPS_N = ' + json.dumps(_n, ensure_ascii=False, sort_keys=True) + ';\n')
 print(total, 'filas en js/capitulos.js')
 print('\nPublicaciones de Patreon sin clasificar (%d):' % len(sin))
 for t in sin: print('  -', t)
