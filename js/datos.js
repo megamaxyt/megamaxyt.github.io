@@ -6,6 +6,8 @@
 const PERFIL = {
   nombre: 'MEGAMAX',
   lema: 'Streamer y creador de contenido',
+  goatcounter: 'megamax',   // panel de visitas: megamax.goatcounter.com
+  visitasBase: 400,         // visitas estimadas por Max antes de instalar el contador (27-dic-2026); se suman al total
   lugar: 'Tokyo - Japan',   // sale debajo del lema en la portada
   frase: 'Reacciones a anime, series y películas, en directo y completas.',
   // logo: img/logo.png si existe; si no, la foto de perfil de Kick

@@ -266,6 +266,13 @@
       [[CATALOGO.length, 'Títulos vistos'], [media.toFixed(1).replace('.', ','), 'Nota media'], [capsTotal, 'Capítulos reaccionados'], [miles(clipsTotal), 'Clips de reacciones'], [maximos.length, 'Con la nota máxima']].forEach(([n, t]) => {
         const c = el('div', 'cifra cristal'); c.append(el('b', 'grad', String(n)), el('span', '', t)); cif.appendChild(c);
       });
+      if (PERFIL.goatcounter) {   // visitas: total público de GoatCounter más las de antes de instalarlo
+        const c = el('div', 'cifra cristal'), b = el('b', 'grad', '…'); c.append(b, el('span', '', 'Visitas')); cif.appendChild(c);
+        fetch('https://' + PERFIL.goatcounter + '.goatcounter.com/counter/TOTAL.json').then(r => r.ok ? r.json() : null).then(d => {
+          const v = d ? Number(String(d.count).replace(/\D/g, '')) : NaN;
+          if (isNaN(v)) c.remove(); else b.textContent = miles(v + (PERFIL.visitasBase || 0));
+        }).catch(() => c.remove());
+      }
       const graf = el('div', 'graficos');
       const g1 = el('div', 'grafico cristal'); g1.appendChild(el('h3', '', 'Reparto por tipo'));
       const barra = el('div', 'reparto'), ley = el('div', 'leyenda');
