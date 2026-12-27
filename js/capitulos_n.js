@@ -1,0 +1,2 @@
+// GENERADO por actualizar_capitulos.py — no editar a mano.
+const CAPS_N = {"arcane": 18, "avatar": 25, "avatar-netflix": 8, "black-clover": 1, "como-entrenar-a-tu-dragon": 3, "fma-brotherhood": 60, "gachiakuta": 3, "hunter-x-hunter": 105, "invencible": 32, "jojos": 16, "korra": 24, "mushoku-tensei": 53, "one-piece": 3, "pancreas": 1, "quintillizas": 10, "re-zero": 36, "sendokai": 3, "shingeki-peliculas": 2, "vinland-saga": 48, "wind-breaker": 8};
