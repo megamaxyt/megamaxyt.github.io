@@ -6,6 +6,7 @@
 const PERFIL = {
   nombre: 'MEGAMAX',
   lema: 'Streamer y creador de contenido',
+  lugar: 'Tokyo - Japan',   // sale debajo del lema en la portada
   frase: 'Reacciones a anime, series y películas, en directo y completas.',
   // logo: img/logo.png si existe; si no, la foto de perfil de Kick
   logo: 'img/logo.png',

@@ -192,7 +192,8 @@
       const b1 = el('a', 'boton'); b1.href = 'catalogo.html'; b1.innerHTML = svg(I.play); b1.append('Ver el catálogo');
       const b2 = externo(el('a', 'boton hueco'), PERFIL.patreon); b2.style.setProperty('--c', '#FF7A59'); b2.textContent = 'Capítulos completos en Patreon';
       acc.append(b1, b2, botonAzar('boton hueco azar'));
-      izq.append(h1, el('div', 'lema', PERFIL.lema), el('p', '', PERFIL.frase), acc);
+      const lugar = el('div', 'lugar'); lugar.append(el('i'), PERFIL.lugar || '');
+      izq.append(h1, el('div', 'lema', PERFIL.lema), PERFIL.lugar ? lugar : '', el('p', '', PERFIL.frase), acc);
       const der = el('div', 'redes cristal'); der.appendChild(el('span', 'etq', 'Sígueme'));
       PERFIL.redes.forEach(r => {
         const ok = enlaceOk(r.url), a = ok ? externo(el('a', 'red'), r.url) : el('div', 'red sin');
@@ -305,7 +306,8 @@
     tienda() {
       const m = $('#contenido'), c = el('section', 'tienda ancho');
       const sello = el('div', 'sello'); sello.append(el('span', '', 'Próximamente'));
-      c.append(el('span', 'etq', 'Tienda oficial'), el('h1', 'grad', 'Tienda'), sello,
+      const hecho = el('div', 'lugar'); hecho.append(el('i'), 'Diseñado en Tokyo');
+      c.append(el('span', 'etq', 'Tienda oficial'), el('h1', 'grad', 'Tienda'), hecho, sello,
         el('p', 'sub', 'Camisetas, sudaderas y más cosas de MegaMax están en camino. Todavía no hay nada a la venta.'));
       const acc = el('div', 'acciones');
       if (PERFIL.formulario) { const b = el('button', 'boton', 'Avísame cuando abra'); b.type = 'button'; b.onclick = () => contacto('Avísame cuando abra la tienda'); acc.appendChild(b); }
