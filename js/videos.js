@@ -5,6 +5,12 @@ const VIDEOS = {
   "actualizado": "2026-12-29",
   "lista": [
     {
+      "id": "EiNn9AWrRTs",
+      "titulo": "TODOS los SHOWCASES de WUTHERING WAVES 2.X | MI REACCIÓN",
+      "fecha": "2026-12-29",
+      "corto": false
+    },
+    {
       "id": "DMMLyh8S2QY",
       "titulo": "La MEJOR MISIÓN de todo WUWA (2.7) 🔥| Wuthering Waves #20",
       "fecha": "2026-12-26",
