@@ -2,7 +2,7 @@
 const VIDEOS = {
   "canal": "MEGAMAX plus",
   "url": "https://www.youtube.com/@megamaxplus",
-  "actualizado": "2026-12-30",
+  "actualizado": "2026-12-31",
   "lista": [
     {
       "id": "EiNn9AWrRTs",
