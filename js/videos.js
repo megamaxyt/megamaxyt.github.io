@@ -15,12 +15,6 @@ const VIDEOS = {
       "titulo": "La MEJOR MISIÓN de todo WUWA (2.7) 🔥| Wuthering Waves #20",
       "fecha": "2026-12-26",
       "corto": false
-    },
-    {
-      "id": "ALtAMssueqU",
-      "titulo": "A NADIE le INTERESA WUWA por ESTE MOTIVO 😤",
-      "fecha": "2026-12-22",
-      "corto": false
     }
   ]
 };
