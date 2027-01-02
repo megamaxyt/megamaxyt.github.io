@@ -22,7 +22,7 @@ const CAPITULOS = {
       {"t": "Capítulos 12, 13, 14", "n": [12, 14], "p": "https://www.patreon.com/MegaMaxYT/posts/jojos-parte-3-12-178420952", "y": [["F8J579VXvFU", ""]]},
       {"t": "Capítulos 15, 16, 17", "n": [15, 17], "p": "https://www.patreon.com/MegaMaxYT/posts/jojos-parte-3-15-178420979", "y": [["6r4iIxfqm5A", ""]]},
       {"t": "Capítulos 18, 19, 20", "n": [18, 20], "p": "https://www.patreon.com/MegaMaxYT/posts/jojos-parte-3-18-178510373", "y": [["qApq8OH31bc", "18"], ["gHtCns0RAjs", "19"], ["KNyhx9ghFWY", "20"]]},
-      {"t": "Capítulos 21, 22, 23, 24", "n": [21, 24], "p": "https://www.patreon.com/MegaMaxYT/posts/jojos-parte-3-21-178600083", "y": [["kF-jMtGKT9k", "21"], ["c4jSPgucWc8", "22"], ["HP9etjon7Ok", "23"]]},
+      {"t": "Capítulos 21, 22, 23, 24", "n": [21, 24], "p": "https://www.patreon.com/MegaMaxYT/posts/jojos-parte-3-21-178600083", "y": [["kF-jMtGKT9k", "21"], ["c4jSPgucWc8", "22"], ["HP9etjon7Ok", "23"], ["PMmWhyPszQY", "24"]]},
     ] },
   ],
   'sendokai': [
